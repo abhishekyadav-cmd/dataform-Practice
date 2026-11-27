@@ -1,0 +1,323 @@
+config {
+  type: "table",
+  schema: "ga4_raw",
+  name: "events_raw",
+  description: "10-row mock GA4 BigQuery export table with full schema coverage"
+}
+
+
+  SELECT
+    "20261127" AS event_date,
+    1764234000000000 AS event_timestamp,
+    "session_start" AS event_name,
+    [
+      STRUCT("ga_session_id" AS key, STRUCT(CAST(NULL AS STRING) AS string_value, 1764234000 AS int_value, CAST(NULL AS FLOAT64) AS float_value, CAST(NULL AS FLOAT64) AS double_value) AS value),
+      STRUCT("ga_session_number" AS key, STRUCT(CAST(NULL AS STRING) AS string_value, 1 AS int_value, CAST(NULL AS FLOAT64) AS float_value, CAST(NULL AS FLOAT64) AS double_value) AS value),
+      STRUCT("page_location" AS key, STRUCT("https://example.com/?utm_source=google&utm_medium=cpc&utm_campaign=winter_run" AS string_value, CAST(NULL AS INT64) AS int_value, CAST(NULL AS FLOAT64) AS float_value, CAST(NULL AS FLOAT64) AS double_value) AS value)
+    ] AS event_params,
+    CAST(NULL AS INT64) AS event_previous_timestamp,
+    CAST(NULL AS FLOAT64) AS event_value_in_usd,
+    1 AS event_bundle_sequence_id,
+    150000 AS event_server_timestamp_offset,
+    "user_101" AS user_id,
+    "111111111.1764234000" AS user_pseudo_id,
+    STRUCT("granted" AS analytics_storage, "granted" AS ad_storage, "No" AS uses_transient_token) AS privacy_info,
+    [
+      STRUCT("customer_tier" AS key, STRUCT("gold" AS string_value, CAST(NULL AS INT64) AS int_value, CAST(NULL AS FLOAT64) AS float_value, CAST(NULL AS FLOAT64) AS double_value, 1764234000000000 AS set_timestamp_micros) AS value)
+    ] AS user_properties,
+    1764234000000000 AS user_first_touch_timestamp,
+    STRUCT(STRUCT(0.0 AS revenue, "USD" AS currency) AS ltv) AS user_ltv,
+    STRUCT("mobile" AS category, "Apple" AS mobile_brand_name, "iPhone" AS mobile_model_name, "iOS" AS operating_system, "18.1" AS operating_system_version, "en-us" AS language, "No" AS is_limited_ad_tracking, STRUCT("Safari" AS browser, "18.1" AS browser_version, "example.com" AS hostname) AS web_info) AS device,
+    STRUCT("Asia" AS continent, "India" AS country, "Rajasthan" AS region, "Jaipur" AS city, "Southern Asia" AS sub_continent, "Asia/Kolkata" AS metro) AS geo,
+    STRUCT(CAST(NULL AS STRING) AS id, CAST(NULL AS STRING) AS version, CAST(NULL AS STRING) AS install_store, CAST(NULL AS STRING) AS firebase_app_id, CAST(NULL AS STRING) AS install_source) AS app_info,
+    STRUCT("winter_run" AS name, "cpc" AS medium, "google" AS source) AS traffic_source,
+    "100001" AS stream_id,
+    "WEB" AS platform,
+    STRUCT(CAST(NULL AS STRING) AS transaction_id, CAST(NULL AS FLOAT64) AS purchase_revenue_in_usd, CAST(NULL AS FLOAT64) AS purchase_revenue, CAST(NULL AS FLOAT64) AS refund_value_in_usd, CAST(NULL AS FLOAT64) AS refund_value, CAST(NULL AS FLOAT64) AS shipping_value_in_usd, CAST(NULL AS FLOAT64) AS shipping_value, CAST(NULL AS FLOAT64) AS tax_value_in_usd, CAST(NULL AS FLOAT64) AS tax_value, CAST(NULL AS INT64) AS unique_items, CAST(NULL AS STRING) AS currency) AS ecommerce,
+    [] AS items,
+    STRUCT("camp_01" AS manual_campaign_id, "winter_run" AS manual_campaign_name, "google" AS manual_source, "cpc" AS manual_medium, "running shoes" AS manual_term, "ad_variant_a" AS manual_content, "Google" AS manual_source_platform, "Search" AS manual_creative_format, "Prospecting" AS manual_marketing_tactic, "Cj0KCQjw123" AS gclid, CAST(NULL AS STRING) AS dclid, CAST(NULL AS STRING) AS srsltid) AS collected_traffic_source,
+    TRUE AS is_active_user,
+    1 AS batch_event_index,
+    1764234000 AS batch_page_id,
+    1 AS batch_ordering_id,
+    STRUCT(
+      STRUCT("camp_01" AS campaign_id, "winter_run" AS campaign_name, "google" AS source, "cpc" AS medium, "running shoes" AS term, "ad_variant_a" AS content, "Google" AS source_platform, "Search" AS creative_format, "Prospecting" AS marketing_tactic) AS manual_campaign,
+      STRUCT("123456789" AS customer_id, "Google Ads Account" AS account_name, "camp_01" AS campaign_id, "winter_run" AS campaign_name, "ag_01" AS ad_group_id, "Running Shoes" AS ad_group_name) AS google_ads_campaign,
+      STRUCT("camp_01" AS campaign_id, "winter_run" AS campaign_name, "google" AS source, "cpc" AS medium, "Paid Search" AS default_channel_group, "Google" AS source_platform, "Google Ads" AS primary_channel_group) AS cross_channel_campaign
+    ) AS session_traffic_source_last_click,
+    STRUCT(CAST(NULL AS STRING) AS ad_revenue_in_usd, CAST(NULL AS STRING) AS ad_unit_id, CAST(NULL AS STRING) AS impression_id) AS publisher
+
+  UNION ALL
+
+  -- Row 2: User 101 (Web) - Page View
+  SELECT
+    "20261127", 1764234005000000, "page_view",
+    [
+      STRUCT("ga_session_id", STRUCT(CAST(NULL AS STRING), 1764234000, CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("page_location", STRUCT("https://example.com/products/stride-pro" AS string_value, CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("page_title", STRUCT("Stride Pro Running Shoes" AS string_value, CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("engagement_time_msec", STRUCT(CAST(NULL AS STRING), 8200, CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64)))
+    ],
+    1764234000000000, CAST(NULL AS FLOAT64), 2, 160000, "user_101", "111111111.1764234000",
+    STRUCT("granted", "granted", "No"),
+    [STRUCT("customer_tier", STRUCT("gold", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), 1764234000000000))],
+    1764234000000000, STRUCT(STRUCT(0.0, "USD")),
+    STRUCT("mobile", "Apple", "iPhone", "iOS", "18.1", "en-us", "No", STRUCT("Safari", "18.1", "example.com")),
+    STRUCT("Asia", "India", "Rajasthan", "Jaipur", "Southern Asia", "Asia/Kolkata"),
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+    STRUCT("winter_run", "cpc", "google"), "100001", "WEB",
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS INT64), CAST(NULL AS STRING)),
+    [],
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+    TRUE, 2, 1764234005, 2,
+    STRUCT(
+      STRUCT("camp_01", "winter_run", "google", "cpc", "running shoes", "ad_variant_a", "Google", "Search", "Prospecting"),
+      STRUCT("123456789", "Google Ads Account", "camp_01", "winter_run", "ag_01", "Running Shoes"),
+      STRUCT("camp_01", "winter_run", "google", "cpc", "Paid Search", "Google", "Google Ads")
+    ),
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING))
+
+  UNION ALL
+
+  -- Row 3: User 101 (Web) - View Item
+  SELECT
+    "20261127", 1764234015000000, "view_item",
+    [
+      STRUCT("ga_session_id", STRUCT(CAST(NULL AS STRING), 1764234000, CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("currency", STRUCT("USD", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("value", STRUCT(CAST(NULL AS STRING), CAST(NULL AS INT64), CAST(NULL AS FLOAT64), 120.00))
+    ],
+    1764234005000000, 120.00, 3, 140000, "user_101", "111111111.1764234000",
+    STRUCT("granted", "granted", "No"),
+    [STRUCT("customer_tier", STRUCT("gold", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), 1764234000000000))],
+    1764234000000000, STRUCT(STRUCT(0.0, "USD")),
+    STRUCT("mobile", "Apple", "iPhone", "iOS", "18.1", "en-us", "No", STRUCT("Safari", "18.1", "example.com")),
+    STRUCT("Asia", "India", "Rajasthan", "Jaipur", "Southern Asia", "Asia/Kolkata"),
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+    STRUCT("winter_run", "cpc", "google"), "100001", "WEB",
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), 1, "USD"),
+    [
+      STRUCT("SKU-101" AS item_id, "Stride Pro" AS item_name, "Stride" AS item_brand, "Footwear" AS item_category, "Running" AS item_category2, "Men" AS item_category3, CAST(NULL AS STRING) AS item_category4, CAST(NULL AS STRING) AS item_category5, "Size 10 / Blue" AS item_variant, 120.00 AS price_in_usd, 120.00 AS price, 1 AS quantity, CAST(NULL AS FLOAT64) AS item_revenue_in_usd, CAST(NULL AS FLOAT64) AS item_revenue, CAST(NULL AS FLOAT64) AS item_refund_in_usd, CAST(NULL AS FLOAT64) AS item_refund, CAST(NULL AS STRING) AS coupon, "Web Store" AS affiliation, "Search Results" AS item_list_name, "list_search" AS item_list_id, 1 AS item_list_index, "WINTER10" AS promotion_id, "Winter Promo" AS promotion_name, "banner_top" AS creative_name, "slot_1" AS creative_slot, "loc_jaipur" AS location_id, [STRUCT("color" AS key, STRUCT("blue" AS string_value, CAST(NULL AS INT64) AS int_value, CAST(NULL AS FLOAT64) AS float_value, CAST(NULL AS FLOAT64) AS double_value) AS value)] AS item_params)
+    ],
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+    TRUE, 3, 1764234005, 3,
+    STRUCT(
+      STRUCT("camp_01", "winter_run", "google", "cpc", "running shoes", "ad_variant_a", "Google", "Search", "Prospecting"),
+      STRUCT("123456789", "Google Ads Account", "camp_01", "winter_run", "ag_01", "Running Shoes"),
+      STRUCT("camp_01", "winter_run", "google", "cpc", "Paid Search", "Google", "Google Ads")
+    ),
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING))
+
+  UNION ALL
+
+  -- Row 4: User 101 (Web) - Add to Cart
+  SELECT
+    "20261127", 1764234030000000, "add_to_cart",
+    [
+      STRUCT("ga_session_id", STRUCT(CAST(NULL AS STRING), 1764234000, CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("currency", STRUCT("USD", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("value", STRUCT(CAST(NULL AS STRING), CAST(NULL AS INT64), CAST(NULL AS FLOAT64), 120.00))
+    ],
+    1764234015000000, 120.00, 4, 150000, "user_101", "111111111.1764234000",
+    STRUCT("granted", "granted", "No"),
+    [STRUCT("customer_tier", STRUCT("gold", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), 1764234000000000))],
+    1764234000000000, STRUCT(STRUCT(0.0, "USD")),
+    STRUCT("mobile", "Apple", "iPhone", "iOS", "18.1", "en-us", "No", STRUCT("Safari", "18.1", "example.com")),
+    STRUCT("Asia", "India", "Rajasthan", "Jaipur", "Southern Asia", "Asia/Kolkata"),
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+    STRUCT("winter_run", "cpc", "google"), "100001", "WEB",
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), 1, "USD"),
+    [
+      STRUCT("SKU-101", "Stride Pro", "Stride", "Footwear", "Running", "Men", CAST(NULL AS STRING), CAST(NULL AS STRING), "Size 10 / Blue", 120.00, 120.00, 1, CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS STRING), "Web Store", "Search Results", "list_search", 1, "WINTER10", "Winter Promo", "banner_top", "slot_1", "loc_jaipur", [STRUCT("color", STRUCT("blue", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64)))])
+    ],
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+    TRUE, 4, 1764234005, 4,
+    STRUCT(
+      STRUCT("camp_01", "winter_run", "google", "cpc", "running shoes", "ad_variant_a", "Google", "Search", "Prospecting"),
+      STRUCT("123456789", "Google Ads Account", "camp_01", "winter_run", "ag_01", "Running Shoes"),
+      STRUCT("camp_01", "winter_run", "google", "cpc", "Paid Search", "Google", "Google Ads")
+    ),
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING))
+
+  UNION ALL
+
+  -- Row 5: User 101 (Web) - Begin Checkout
+  SELECT
+    "20261127", 1764234060000000, "begin_checkout",
+    [
+      STRUCT("ga_session_id", STRUCT(CAST(NULL AS STRING), 1764234000, CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("currency", STRUCT("USD", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("coupon", STRUCT("WINTER10", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64)))
+    ],
+    1764234030000000, 108.00, 5, 155000, "user_101", "111111111.1764234000",
+    STRUCT("granted", "granted", "No"),
+    [STRUCT("customer_tier", STRUCT("gold", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), 1764234000000000))],
+    1764234000000000, STRUCT(STRUCT(0.0, "USD")),
+    STRUCT("mobile", "Apple", "iPhone", "iOS", "18.1", "en-us", "No", STRUCT("Safari", "18.1", "example.com")),
+    STRUCT("Asia", "India", "Rajasthan", "Jaipur", "Southern Asia", "Asia/Kolkata"),
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+    STRUCT("winter_run", "cpc", "google"), "100001", "WEB",
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), 1, "USD"),
+    [
+      STRUCT("SKU-101", "Stride Pro", "Stride", "Footwear", "Running", "Men", CAST(NULL AS STRING), CAST(NULL AS STRING), "Size 10 / Blue", 108.00, 108.00, 1, CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), "WINTER10", "Web Store", "Search Results", "list_search", 1, "WINTER10", "Winter Promo", "banner_top", "slot_1", "loc_jaipur", [STRUCT("color", STRUCT("blue", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64)))])
+    ],
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+    TRUE, 5, 1764234060, 5,
+    STRUCT(
+      STRUCT("camp_01", "winter_run", "google", "cpc", "running shoes", "ad_variant_a", "Google", "Search", "Prospecting"),
+      STRUCT("123456789", "Google Ads Account", "camp_01", "winter_run", "ag_01", "Running Shoes"),
+      STRUCT("camp_01", "winter_run", "google", "cpc", "Paid Search", "Google", "Google Ads")
+    ),
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING))
+
+  UNION ALL
+
+  -- Row 6: User 101 (Web) - Purchase
+  SELECT
+    "20261127", 1764234120000000, "purchase",
+    [
+      STRUCT("ga_session_id", STRUCT(CAST(NULL AS STRING), 1764234000, CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("transaction_id", STRUCT("TXN-2026-8841", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("currency", STRUCT("USD", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("tax", STRUCT(CAST(NULL AS STRING), CAST(NULL AS INT64), CAST(NULL AS FLOAT64), 8.00)),
+      STRUCT("shipping", STRUCT(CAST(NULL AS STRING), CAST(NULL AS INT64), CAST(NULL AS FLOAT64), 5.00))
+    ],
+    1764234060000000, 121.00, 6, 170000, "user_101", "111111111.1764234000",
+    STRUCT("granted", "granted", "No"),
+    [STRUCT("customer_tier", STRUCT("gold", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), 1764234000000000))],
+    1764234000000000, STRUCT(STRUCT(121.00, "USD")),
+    STRUCT("mobile", "Apple", "iPhone", "iOS", "18.1", "en-us", "No", STRUCT("Safari", "18.1", "example.com")),
+    STRUCT("Asia", "India", "Rajasthan", "Jaipur", "Southern Asia", "Asia/Kolkata"),
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+    STRUCT("winter_run", "cpc", "google"), "100001", "WEB",
+    STRUCT("TXN-2026-8841", 121.00, 121.00, 0.0, 0.0, 5.00, 5.00, 8.00, 8.00, 1, "USD"),
+    [
+      STRUCT("SKU-101", "Stride Pro", "Stride", "Footwear", "Running", "Men", CAST(NULL AS STRING), CAST(NULL AS STRING), "Size 10 / Blue", 108.00, 108.00, 1, 108.00, 108.00, 0.0, 0.0, "WINTER10", "Web Store", "Search Results", "list_search", 1, "WINTER10", "Winter Promo", "banner_top", "slot_1", "loc_jaipur", [STRUCT("color", STRUCT("blue", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64)))])
+    ],
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+    TRUE, 6, 1764234120, 6,
+    STRUCT(
+      STRUCT("camp_01", "winter_run", "google", "cpc", "running shoes", "ad_variant_a", "Google", "Search", "Prospecting"),
+      STRUCT("123456789", "Google Ads Account", "camp_01", "winter_run", "ag_01", "Running Shoes"),
+      STRUCT("camp_01", "winter_run", "google", "cpc", "Paid Search", "Google", "Google Ads")
+    ),
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING))
+
+  UNION ALL
+
+  -- Row 7: User 202 (Anonymous Desktop) - First Visit (Organic)
+  SELECT
+    "20261127", 1764235000000000, "first_visit",
+    [
+      STRUCT("ga_session_id", STRUCT(CAST(NULL AS STRING), 1764235000, CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("ga_session_number", STRUCT(CAST(NULL AS STRING), 1, CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("page_location", STRUCT("https://example.com/blog/marathon-training", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64)))
+    ],
+    CAST(NULL AS INT64), CAST(NULL AS FLOAT64), 1, 120000, CAST(NULL AS STRING), "222222222.1764235000",
+    STRUCT("granted", "denied", "No"),
+    [],
+    1764235000000000, STRUCT(STRUCT(0.0, "USD")),
+    STRUCT("desktop", "Google", "Chrome", "Windows", "11", "en-gb", "Yes", STRUCT("Chrome", "131.0", "example.com")),
+    STRUCT("Europe", "United Kingdom", "England", "London", "Northern Europe", "Europe/London"),
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+    STRUCT("(organic)", "organic", "google"), "100001", "WEB",
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS INT64), CAST(NULL AS STRING)),
+    [],
+    STRUCT(CAST(NULL AS STRING), "(organic)", "google", "organic", CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+    TRUE, 1, 1764235000, 1,
+    STRUCT(
+      STRUCT(CAST(NULL AS STRING), "(organic)", "google", "organic", CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+      STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+      STRUCT(CAST(NULL AS STRING), "(organic)", "google", "organic", "Organic Search", "Google", "Organic Search")
+    ),
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING))
+
+  UNION ALL
+
+  -- Row 8: User 202 (Anonymous Desktop) - Scroll Event
+  SELECT
+    "20261127", 1764235045000000, "scroll",
+    [
+      STRUCT("ga_session_id", STRUCT(CAST(NULL AS STRING), 1764235000, CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("percent_scrolled", STRUCT(CAST(NULL AS STRING), 90, CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("engagement_time_msec", STRUCT(CAST(NULL AS STRING), 42000, CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64)))
+    ],
+    1764235000000000, CAST(NULL AS FLOAT64), 2, 130000, CAST(NULL AS STRING), "222222222.1764235000",
+    STRUCT("granted", "denied", "No"),
+    [],
+    1764235000000000, STRUCT(STRUCT(0.0, "USD")),
+    STRUCT("desktop", "Google", "Chrome", "Windows", "11", "en-gb", "Yes", STRUCT("Chrome", "131.0", "example.com")),
+    STRUCT("Europe", "United Kingdom", "England", "London", "Northern Europe", "Europe/London"),
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+    STRUCT("(organic)", "organic", "google"), "100001", "WEB",
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS INT64), CAST(NULL AS STRING)),
+    [],
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+    TRUE, 2, 1764235000, 2,
+    STRUCT(
+      STRUCT(CAST(NULL AS STRING), "(organic)", "google", "organic", CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+      STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+      STRUCT(CAST(NULL AS STRING), "(organic)", "google", "organic", "Organic Search", "Google", "Organic Search")
+    ),
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING))
+
+  UNION ALL
+
+  -- Row 9: User 303 (Android App) - Screen View
+  SELECT
+    "20261127", 1764236000000000, "screen_view",
+    [
+      STRUCT("ga_session_id", STRUCT(CAST(NULL AS STRING), 1764236000, CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("firebase_screen", STRUCT("HomeActivity", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("firebase_screen_class", STRUCT("MainActivity", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64)))
+    ],
+    CAST(NULL AS INT64), CAST(NULL AS FLOAT64), 1, 210000, "user_303", "333333333.1764200000",
+    STRUCT("granted", "granted", "No"),
+    [STRUCT("app_theme", STRUCT("dark", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), 1764200000000000))],
+    1764200000000000, STRUCT(STRUCT(45.50, "USD")),
+    STRUCT("mobile", "Samsung", "Galaxy S24", "Android", "15", "en-in", "No", STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING))),
+    STRUCT("Asia", "India", "Maharashtra", "Mumbai", "Southern Asia", "Asia/Kolkata"),
+    STRUCT("com.example.shop" AS id, "4.2.1" AS version, "com.android.vending" AS install_store, "1:100002:android:abc123" AS firebase_app_id, "Google Play" AS install_source),
+    STRUCT("(direct)", "(none)", "(direct)"), "100002", "ANDROID",
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS INT64), CAST(NULL AS STRING)),
+    [],
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+    TRUE, 1, CAST(NULL AS INT64), 1,
+    STRUCT(
+      STRUCT(CAST(NULL AS STRING), "(direct)", "(direct)", "(none)", CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+      STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+      STRUCT(CAST(NULL AS STRING), "(direct)", "(direct)", "(none)", "Direct", "Manual", "Direct")
+    ),
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING))
+
+  UNION ALL
+
+  -- Row 10: User 303 (Android App) - Ad Impression (Publisher Data Populated)
+  SELECT
+    "20261127", 1764236010000000, "ad_impression",
+    [
+      STRUCT("ga_session_id", STRUCT(CAST(NULL AS STRING), 1764236000, CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("ad_platform", STRUCT("AdMob", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("currency", STRUCT("USD", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64))),
+      STRUCT("value", STRUCT(CAST(NULL AS STRING), CAST(NULL AS INT64), CAST(NULL AS FLOAT64), 0.015))
+    ],
+    1764236000000000, 0.015, 2, 220000, "user_303", "333333333.1764200000",
+    STRUCT("granted", "granted", "No"),
+    [STRUCT("app_theme", STRUCT("dark", CAST(NULL AS INT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), 1764200000000000))],
+    1764200000000000, STRUCT(STRUCT(45.515, "USD")),
+    STRUCT("mobile", "Samsung", "Galaxy S24", "Android", "15", "en-in", "No", STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING))),
+    STRUCT("Asia", "India", "Maharashtra", "Mumbai", "Southern Asia", "Asia/Kolkata"),
+    STRUCT("com.example.shop", "4.2.1", "com.android.vending", "1:100002:android:abc123", "Google Play"),
+    STRUCT("(direct)", "(none)", "(direct)"), "100002", "ANDROID",
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS FLOAT64), CAST(NULL AS INT64), CAST(NULL AS STRING)),
+    [],
+    STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+    TRUE, 2, CAST(NULL AS INT64), 2,
+    STRUCT(
+      STRUCT(CAST(NULL AS STRING), "(direct)", "(direct)", "(none)", CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+      STRUCT(CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING), CAST(NULL AS STRING)),
+      STRUCT(CAST(NULL AS STRING), "(direct)", "(direct)", "(none)", "Direct", "Manual", "Direct")
+    ),
+    STRUCT("0.015" AS ad_revenue_in_usd, "ca-app-pub-123456" AS ad_unit_id, "imp_998877" AS impression_id)
+
+
