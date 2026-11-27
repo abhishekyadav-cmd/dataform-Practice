@@ -1,5 +1,5 @@
 config {
-  type: "incremental",
+  type: "table",
   schema: "ga4_silver",
   name: "events",
   description: "Cleaned, flattened GA4 events at 1 row per event grain"

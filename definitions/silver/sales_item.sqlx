@@ -1,5 +1,5 @@
 config {
-  type: "incremental",
+  type: "table",
   schema: "ga4_silver",
   name: "sales_items",
 
