@@ -1,0 +1,38 @@
+config {
+  type: "table",
+  schema: "ga4_silver",
+  name: "sessions",
+  description: "Session-level rollups with ecommerce funnel progression flags"
+}
+
+SELECT
+  session_id,
+  user_pseudo_id,
+  MAX(user_id) AS user_id,
+  MIN(event_date) AS session_date,
+  MIN(event_timestamp) AS session_start_ts,
+  MAX(event_timestamp) AS session_end_ts,
+  TIMESTAMP_DIFF(MAX(event_timestamp), MIN(event_timestamp), SECOND) AS session_duration_sec,
+  COALESCE(SUM(engagement_time_msec), 0) / 1000.0 AS engaged_time_sec,
+
+  -- First-touch session attributes
+  ARRAY_AGG(page_location IGNORE NULLS ORDER BY event_timestamp ASC LIMIT 1)[SAFE_OFFSET(0)] AS landing_page,
+  ARRAY_AGG(page_location IGNORE NULLS ORDER BY event_timestamp DESC LIMIT 1)[SAFE_OFFSET(0)] AS exit_page,
+  ARRAY_AGG(session_source IGNORE NULLS ORDER BY event_timestamp ASC LIMIT 1)[SAFE_OFFSET(0)] AS source,
+  ARRAY_AGG(session_medium IGNORE NULLS ORDER BY event_timestamp ASC LIMIT 1)[SAFE_OFFSET(0)] AS medium,
+  ARRAY_AGG(session_campaign IGNORE NULLS ORDER BY event_timestamp ASC LIMIT 1)[SAFE_OFFSET(0)] AS campaign_name,
+  ARRAY_AGG(default_channel_group IGNORE NULLS ORDER BY event_timestamp ASC LIMIT 1)[SAFE_OFFSET(0)] AS default_channel_group,
+  ARRAY_AGG(device_category IGNORE NULLS ORDER BY event_timestamp ASC LIMIT 1)[SAFE_OFFSET(0)] AS device_category,
+  ARRAY_AGG(country IGNORE NULLS ORDER BY event_timestamp ASC LIMIT 1)[SAFE_OFFSET(0)] AS country,
+
+  -- Event counts & Funnel milestones
+  COUNT(*) AS total_events,
+  COUNTIF(event_name = "page_view") AS page_views,
+  COUNTIF(event_name = "view_item") > 0 AS has_viewed_item,
+  COUNTIF(event_name = "add_to_cart") > 0 AS has_added_to_cart,
+  COUNTIF(event_name = "begin_checkout") > 0 AS has_begun_checkout,
+  COUNTIF(event_name = "purchase") > 0 AS has_purchased
+
+FROM ${ref("events")}
+WHERE ga_session_id IS NOT NULL
+GROUP BY session_id, user_pseudo_id

@@ -1,0 +1,41 @@
+config {
+  type: "table",
+  schema: "ga4_silver",
+  name: "sales_items",
+
+  description: "Product-level line items for completed GA4 purchases"
+}
+
+SELECT
+  ecommerce.transaction_id AS transaction_id,
+  PARSE_DATE("%Y%m%d", event_date) AS order_date,
+  TIMESTAMP_MICROS(event_timestamp) AS order_timestamp,
+  user_id,
+  user_pseudo_id,
+
+  -- Item attributes
+  item.item_id,
+  item.item_name,
+  item.item_brand,
+  item.item_category,
+  item.item_category2,
+  item.item_category3,
+  item.item_variant,
+  item.coupon AS item_coupon,
+  item.affiliation,
+  item.promotion_id,
+  item.promotion_name,
+
+  -- Item metrics
+  COALESCE(item.quantity, 1) AS quantity,
+  COALESCE(item.price_in_usd, 0) AS unit_price_usd,
+  COALESCE(item.item_revenue_in_usd, 0) AS item_revenue_usd,
+  COALESCE(item.item_refund_in_usd, 0) AS item_refund_usd,
+
+  -- Nested item-scoped custom parameter
+  ${ga4_helpers.extractParam("color", "string_value", "item.item_params")} AS item_color
+
+FROM ${ref("events_raw")},
+UNNEST(items) AS item
+WHERE event_name = "purchase"
+AND ecommerce.transaction_id IS NOT NULL

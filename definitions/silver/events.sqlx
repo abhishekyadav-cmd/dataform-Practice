@@ -1,0 +1,61 @@
+config {
+  type: "table",
+  schema: "ga4_silver",
+  name: "events",
+  description: "Cleaned, flattened GA4 events at 1 row per event grain"
+}
+
+SELECT
+  -- Surrogate primary key for incremental deduplication
+  TO_HEX(MD5(CONCAT(
+    COALESCE(user_pseudo_id, ""),
+    CAST(event_timestamp AS STRING),
+    event_name,
+    CAST(COALESCE(batch_event_index, 0) AS STRING)
+  ))) AS event_id,
+
+  PARSE_DATE("%Y%m%d", event_date) AS event_date,
+  TIMESTAMP_MICROS(event_timestamp) AS event_timestamp,
+  event_name,
+  platform,
+  stream_id,
+
+  -- User & Session identifiers
+  user_id,
+  user_pseudo_id,
+  ${ga4_helpers.extractParam("ga_session_id", "int_value")} AS ga_session_id,
+  CONCAT(
+    user_pseudo_id, "-",
+    CAST(${ga4_helpers.extractParam("ga_session_id", "int_value")} AS STRING)
+  ) AS session_id,
+  ${ga4_helpers.extractParam("ga_session_number", "int_value")} AS ga_session_number,
+  is_active_user,
+
+  -- Page / Screen context
+  ${ga4_helpers.extractParam("page_location", "string_value")} AS page_location,
+  ${ga4_helpers.extractParam("page_title", "string_value")} AS page_title,
+  ${ga4_helpers.extractParam("firebase_screen", "string_value")} AS screen_name,
+  ${ga4_helpers.extractParam("engagement_time_msec", "int_value")} AS engagement_time_msec,
+  ${ga4_helpers.extractParam("percent_scrolled", "int_value")} AS percent_scrolled,
+
+  -- Device & Geo
+  device.category AS device_category,
+  device.mobile_brand_name AS device_brand,
+  device.operating_system AS operating_system,
+  device.web_info.browser AS browser,
+  geo.country AS country,
+  geo.region AS region,
+  geo.city AS city,
+
+  -- Traffic Attribution (Session Last-Click Cross-Channel)
+  session_traffic_source_last_click.cross_channel_campaign.source AS session_source,
+  session_traffic_source_last_click.cross_channel_campaign.medium AS session_medium,
+  session_traffic_source_last_click.cross_channel_campaign.campaign_name AS session_campaign,
+  session_traffic_source_last_click.cross_channel_campaign.default_channel_group AS default_channel_group,
+  collected_traffic_source.gclid AS gclid,
+
+  -- Privacy
+  privacy_info.analytics_storage AS analytics_storage,
+  privacy_info.ad_storage AS ad_storage
+
+FROM ${ref("events_raw")}

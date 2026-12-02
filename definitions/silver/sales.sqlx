@@ -1,0 +1,47 @@
+config {
+  type: "table",
+  schema: "ga4_silver",
+  name: "sales",
+  description: "Order-level ecommerce sales transactions"
+}
+
+SELECT
+  ecommerce.transaction_id AS transaction_id,
+  PARSE_DATE("%Y%m%d", event_date) AS order_date,
+  TIMESTAMP_MICROS(event_timestamp) AS order_timestamp,
+
+  -- Customer & Session link
+  user_id,
+  user_pseudo_id,
+  CONCAT(
+    user_pseudo_id, "-",
+    CAST(${ga4_helpers.extractParam("ga_session_id", "int_value")} AS STRING)
+  ) AS session_id,
+  ${ga4_helpers.extractParam("customer_tier", "string_value", "user_properties")} AS customer_tier,
+
+  -- Financials
+  ecommerce.currency AS currency,
+  COALESCE(ecommerce.purchase_revenue_in_usd, 0) AS total_revenue_usd,
+  COALESCE(ecommerce.purchase_revenue, 0) AS total_revenue_local,
+  COALESCE(ecommerce.shipping_value_in_usd, 0) AS shipping_usd,
+  COALESCE(ecommerce.tax_value_in_usd, 0) AS tax_usd,
+  COALESCE(ecommerce.refund_value_in_usd, 0) AS refund_usd,
+  ecommerce.unique_items AS unique_items_count,
+  ${ga4_helpers.extractParam("coupon", "string_value")} AS order_coupon,
+
+  -- Attribution & Context
+  session_traffic_source_last_click.cross_channel_campaign.source AS source,
+  session_traffic_source_last_click.cross_channel_campaign.medium AS medium,
+  session_traffic_source_last_click.cross_channel_campaign.campaign_name AS campaign_name,
+  session_traffic_source_last_click.cross_channel_campaign.default_channel_group AS default_channel_group,
+  device.category AS device_category,
+  geo.country AS country,
+  geo.city AS city,
+  platform
+
+FROM ${ref("events_raw")}
+WHERE event_name = "purchase"
+  AND ecommerce.transaction_id IS NOT NULL
+
+
+
