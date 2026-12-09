@@ -5,7 +5,7 @@ config {
   description: "10-row mock GA4 BigQuery export table with full schema coverage"
 }
 
-
+ffff
   SELECT
     "20261127" AS event_date,
     1764234000000000 AS event_timestamp,
